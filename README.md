@@ -58,6 +58,20 @@ Pushed it by mistake? Deleting the file is not enough, because git keeps the his
 
 In your app, open the **Submit** tab: check your token, predict the test images, send. You have **10 submissions**.
 
+The app writes the CSV file for you. If you create it yourself, follow `data/sample_submission.csv` (random answers):
+
+```
+id,prediction
+000f24d99f,cardboard
+004c0a15be,glass
+005fdac7cd,glass
+...
+```
+
+- The first line is exactly `id,prediction`, with a comma between the columns.
+- One line per test image, 1,040 in total. The `id` is the file name without `.jpg`.
+- The prediction is a class name in lower case: `cardboard`, `glass`, `metal`, `paper` or `plastic`.
+
 Your app sends the predictions to the leaderboard's **API** and reads the answer, which starts with a status code:
 
 | Code | Meaning |
