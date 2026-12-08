@@ -96,11 +96,20 @@ Anything goes, as long as you start from one of these three models:
 Some ideas: augmentation, dropout, a different head, more layers to train, a smaller learning rate for the old layers, more
 epochs, averaging several predictions of the same image. Look at the photos your model gets wrong: what do they have in common?
 
-Change one thing at a time and keep a table. It is worth more than the rank.
+Change one thing at a time and keep a table: it shows which ideas worked.
 
 | What we changed | Validation accuracy | What we think |
 |---|---|---|
 | first model | | |
+
+## Evaluation
+
+Your grade for this mini-project takes into account:
+
+1. **Your final score** on the leaderboard.
+2. **Your Streamlit app**, online and working.
+3. **Your ideas.** Be creative: change the hyperparameters, the model's layers, the way you prepare and augment the training
+   images, or add features to your app. Every smart idea counts, so explain yours in the **About** tab of your app.
 
 ## Rules
 
