@@ -1,5 +1,8 @@
 # Smart Bin Challenge
 
+*Mini-project of the course **Deep Learning for Image Analysis**, for Master's students at
+PSL University, Dauphine Paris and Dauphine Tunis.*
+
 Build an app that looks at a photo of waste and says what it is made of:
 **cardboard, glass, metal, paper or plastic**. Train it, put it online, and climb the [class leaderboard](https://smart-bin-j11f.onrender.com).
 
