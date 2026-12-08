@@ -1,7 +1,7 @@
 # Smart Bin Challenge
 
 Build an app that looks at a photo of waste and says what it is made of:
-**cardboard, glass, metal, paper or plastic**. Train it, put it online, and climb the class leaderboard.
+**cardboard, glass, metal, paper or plastic**. Train it, put it online, and climb the [class leaderboard](https://smart-bin-j11f.onrender.com).
 
 You work in pairs, for one session of 3 hours.
 
@@ -46,7 +46,7 @@ Start with `TO_DO 1` to `4` and a first simple model. **Get a first score on the
 Your token is like a password: whoever has it can submit in your name. So it never goes in the code or on GitHub.
 
 1. Copy `.env.example` and name the copy `.env`.
-2. Fill in `API_URL` and `TEAM_TOKEN` (given in class), and choose an `APP_PIN`.
+2. Fill in `TEAM_TOKEN` (given in class) and choose an `APP_PIN`. `API_URL` is already there.
 3. Run `git status`: `.env` must **not** appear. The `.gitignore` file tells git to ignore it.
 
 Pushed it by mistake? Deleting the file is not enough, because git keeps the history. Ask for a new token.
@@ -74,7 +74,7 @@ The live score uses half of the test images. The other half decides the **final 
 2. On [share.streamlit.io](https://share.streamlit.io), sign in with GitHub, create an app from your repository, main file `app.py`.
 3. In the app's settings, open **Secrets** and write your three values, this time with quotes:
    ```toml
-   API_URL = "https://..."
+   API_URL = "https://smart-bin-j11f.onrender.com"
    TEAM_TOKEN = "SB-..."
    APP_PIN = "..."
    ```
