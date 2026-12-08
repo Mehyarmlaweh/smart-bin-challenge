@@ -1,59 +1,111 @@
 # Smart Bin Challenge
 
-Build an app that looks at a photo of waste and says which bin it belongs to:
-**cardboard, glass, metal, paper or plastic**.
+Build an app that looks at a photo of waste and says what it is made of:
+**cardboard, glass, metal, paper or plastic**. Train it, put it online, and climb the class leaderboard.
 
-You work in pairs. You train a model on a small dataset, put it in a Streamlit app, deploy the app, and send your
-predictions to the class leaderboard.
-
-> The app skeleton and the submission instructions will be added here before the session.
-
-## Data
+You work in pairs, for one session of 3 hours.
 
 ```
-data/
-├── train/                   500 labelled images, 100 per class
-│   ├── cardboard/
-│   ├── glass/
-│   ├── metal/
-│   ├── paper/
-│   └── plastic/
-├── test/                    1,040 images without labels
-└── sample_submission.csv    the format of your predictions
+ data/train ──> train.py ──> model.pt ──> app.py (your Streamlit app) ──> leaderboard
+ 500 images     you write     your        you design                      score and rank
+                this          model
 ```
 
-All images are 256 × 256 JPEG files. They come from different places (a white table, a waste centre, the street), and
-the training set is small on purpose: how you use it matters.
+## 1. Get the code
 
-## Your model
+One of you clicks **Use this template > Create a new repository** (choose **Private**) and invites the other in
+*Settings > Collaborators*. Then, on your laptop:
 
-Start from one of these pretrained models (all in `torchvision`), then change what you want: the classifier, dropout,
-the layers you train, data augmentation, the training settings.
+```bash
+git clone <the address of YOUR repository>
+cd <its folder>
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-| Model | Good to know |
+## 2. Write the missing parts
+
+| File | What is in it | Your work |
+|---|---|---|
+| `model.py` | the network | `TO_DO 1` adapt it to 5 classes, `TO_DO 2` compute probabilities |
+| `train.py` | the training | `TO_DO 3` training step, `TO_DO 4` accuracy, `TO_DO 5` data augmentation |
+| `app.py` | your app | `TO_DO 6` and `TO_DO 7`: make it yours |
+| `api.py` | the calls to the leaderboard | nothing, but read it |
+
+```bash
+python check.py             # are my TO_DOs correct?
+python train.py             # trains and saves the best model in model.pt
+streamlit run app.py        # opens your app
+```
+
+Start with `TO_DO 1` to `4` and a first simple model. **Get a first score on the leaderboard early**, then improve.
+
+## 3. Keep your secrets secret
+
+Your token is like a password: whoever has it can submit in your name. So it never goes in the code or on GitHub.
+
+1. Copy `.env.example` and name the copy `.env`.
+2. Fill in `API_URL` and `TEAM_TOKEN` (given in class), and choose an `APP_PIN`.
+3. Run `git status`: `.env` must **not** appear. The `.gitignore` file tells git to ignore it.
+
+Pushed it by mistake? Deleting the file is not enough, because git keeps the history. Ask for a new token.
+
+## 4. Submit
+
+In your app, open the **Submit** tab: check your token, predict the test images, send. You have **10 submissions**.
+
+Your app sends the predictions to the leaderboard's **API** and reads the answer, which starts with a status code:
+
+| Code | Meaning |
 |---|---|
-| MobileNetV3-Small | the fastest on a laptop without a GPU |
-| ResNet-18 | the one you used in the transfer learning lab |
-| EfficientNet-B0 | slower to train on a CPU |
+| 200 | accepted: here is your score |
+| 401 | wrong token |
+| 403 | submissions are closed |
+| 422 | something is wrong in the CSV: the message says what (no attempt used) |
+| 429 | no attempts left |
 
-Keep part of `data/train` for validation, and write down what you tried and what it changed.
+The live score uses half of the test images. The other half decides the **final ranking**, using your best live submission.
 
-## Predictions
+## 5. Put your app online
 
-One row per test image, with the file name without `.jpg` and the class name in lower case:
+1. Push your work, including `model.pt`:
+   `git add .`, then `git status` (no `.env`?), `git commit -m "Our first model"`, `git push`.
+2. On [share.streamlit.io](https://share.streamlit.io), sign in with GitHub, create an app from your repository, main file `app.py`.
+3. In the app's settings, open **Secrets** and write your three values, this time with quotes:
+   ```toml
+   API_URL = "https://..."
+   TEAM_TOKEN = "SB-..."
+   APP_PIN = "..."
+   ```
+4. Open your app on your phone and take a photo of something.
 
-```
-id,prediction
-a1b2c3d4e5,glass
-f6a7b8c9d0,paper
-```
+## 6. Make it better
+
+Anything goes, as long as you start from one of these three models:
+
+| `MODEL` | Good to know |
+|---|---|
+| `mobilenet_v3_small` | the fastest without a GPU: start here |
+| `resnet18` | the one from the transfer learning lab |
+| `efficientnet_b0` | often better, but slow to train on a CPU |
+
+Some ideas: augmentation, dropout, a different head, more layers to train, a smaller learning rate for the old layers, more
+epochs, averaging several predictions of the same image. Look at the photos your model gets wrong: what do they have in common?
+
+Change one thing at a time and keep a table. It is worth more than the rank.
+
+| What we changed | Validation accuracy | What we think |
+|---|---|---|
+| first model | | |
 
 ## Rules
 
-1. Train only on `data/train`. No other images, and no labelling of the test images by hand.
-2. Your code must reproduce your predictions: you may be asked to run it again.
-3. Never push a password or a token to GitHub.
+1. Only the three models above, with their ImageNet weights.
+2. Train only on `data/train`: no other images, and no labelling of the test images by hand.
+3. Your code must reproduce your predictions: you may be asked to run it again.
 
-## Credits
+## Data
 
-The images are adapted from public datasets: see [CREDITS.md](CREDITS.md).
+`data/train` has 100 images per class. `data/test` has 1,040 images without labels. All are 256 × 256, taken in very different places.
+`data/sample_submission.csv` shows the expected format. Image credits: [CREDITS.md](CREDITS.md).
